@@ -14,6 +14,7 @@ const TodayHighlights = ({ lat, lon }) => {
   const [sunriseTime, setSunriseTime] = useState("");
   const [sunsetTime, setSunsetTime] = useState("");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const getAQILevel = (aqi) => {
     if (aqi >= 0 && aqi <= 50) {
@@ -41,6 +42,8 @@ const TodayHighlights = ({ lat, lon }) => {
   };
 
   const fetchWeatherData = async (lat, lon) => {
+    setError(null);
+
     const apiUrl = `${apiKeys.base}/forecast.json?key=${apiKeys.key}&q=${lat},${lon}&days=1&aqi=yes&alerts=yes`;
 
     try {
@@ -62,6 +65,9 @@ const TodayHighlights = ({ lat, lon }) => {
       setLoading(false);
     } catch (error) {
       console.error("Error fetching weather data:", error);
+      setError(
+        error.message || "Failed to fetch weather data. Please try again later."
+      );
       setLoading(false);
     }
   };
@@ -76,6 +82,9 @@ const TodayHighlights = ({ lat, lon }) => {
         },
         (error) => {
           console.error("Error getting location:", error);
+          setError(
+            "Unable to detect your location. Please enable location services."
+          );
           setLoading(false);
         }
       );
@@ -83,22 +92,36 @@ const TodayHighlights = ({ lat, lon }) => {
   }, [lat, lon]);
 
   return (
-    <div className="highlights-card">
+    <div
+      className="highlights-card"
+      style={{ justifyContent: `${error ? "start" : "center"}` }}
+    >
+      <h2 className="highlights-title">Today's Highlight</h2>
       {loading ? (
         <div className="loading-spinner">
-          <img src={loadingGif} alt="Loading..." />
+          <img src={loadingGif} alt="Loading..." style={{ width: "150px" }} />
+        </div>
+      ) : error ? (
+        <div
+          style={{
+            color: "white",
+            fontSize: "18px",
+            textAlign: "center",
+            marginTop: "40px",
+          }}
+        >
+          {error}
         </div>
       ) : (
         <div
           style={{
-            width: "98%",
+            width: "100%",
             height: "100%",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
           }}
         >
-          <h2 className="highlights-title">Today's Highlight</h2>
           <div className="highlights-grid">
             <div className="highlights-row-1">
               <div className="highlight-box">

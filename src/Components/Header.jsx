@@ -9,6 +9,8 @@ const Header = ({ onLocationSelect }) => {
   const [suggestions, setSuggestions] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  console.log("loading", loading);
+
   const fetchSuggestions = async (query) => {
     if (!query.trim()) {
       setSuggestions([]);
@@ -96,7 +98,7 @@ const Header = ({ onLocationSelect }) => {
               <div
                 key={index}
                 className="suggestion-item"
-                onClick={() => handleSuggestionClick(suggestion)}
+                onMouseDown={() => handleSuggestionClick(suggestion)}
               >
                 {suggestion.name}, {suggestion.country}
               </div>

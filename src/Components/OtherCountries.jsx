@@ -11,6 +11,7 @@ import loadingGif from "../assets/gifs/loadingGif.gif";
 const OtherCountries = () => {
   const [countriesData, setCountriesData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const getWeatherIcon = (condition) => {
     switch (condition.toLowerCase()) {
@@ -39,6 +40,10 @@ const OtherCountries = () => {
   const fetchRandomCountries = async () => {
     try {
       const response = await fetch("https://restcountries.com/v3.1/all");
+      if (!response.ok)
+        throw new Error(
+          "Failed to fetch countries at the moment. Please try again later."
+        );
       const data = await response.json();
       const randomCountries = data.sort(() => 0.5 - Math.random()).slice(0, 16);
       return randomCountries.map((country) => ({
@@ -47,6 +52,9 @@ const OtherCountries = () => {
       }));
     } catch (error) {
       console.error("Error fetching countries:", error);
+      setError(
+        "Unable to fetch countries at the moment. Please try again later. 😢"
+      );
       return [];
     }
   };
@@ -56,6 +64,7 @@ const OtherCountries = () => {
 
     try {
       const response = await fetch(apiUrl);
+      if (!response.ok) throw new Error("Failed to fetch weather data");
       const data = await response.json();
       return {
         name: country,
@@ -71,28 +80,60 @@ const OtherCountries = () => {
 
   useEffect(() => {
     const fetchAllCountriesData = async () => {
-      const randomCountries = await fetchRandomCountries();
-      const data = await Promise.all(
-        randomCountries.map(async (country) => {
-          return await fetchWeatherData(country.city, country.country);
-        })
-      );
+      try {
+        const randomCountries = await fetchRandomCountries();
+        if (randomCountries.length === 0) {
+          setLoading(false);
+          return;
+        }
 
-      setCountriesData(data.filter((item) => item !== null));
-      setLoading(false);
+        const data = await Promise.all(
+          randomCountries.map(async (country) => {
+            return await fetchWeatherData(country.city, country.country);
+          })
+        );
+
+        const validData = data.filter((item) => item !== null);
+        if (validData.length === 0) {
+          setError("Unable to fetch weather data. Please try again later. 😢");
+        } else {
+          setError(null);
+        }
+
+        setCountriesData(validData);
+        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching all data:", error);
+        setError("Something went wrong 😢");
+        setLoading(false);
+      }
     };
 
     fetchAllCountriesData();
   }, []);
 
   return (
-    <div className="other-countries">
+    <div
+      className="other-countries"
+      style={{ justifyContent: `${error ? "start" : "center"}` }}
+    >
       <div className="header">
         <h3>Other Countries</h3>
       </div>
       {loading ? (
         <div className="loading-spinner">
-          <img src={loadingGif} alt="Loading..." />
+          <img src={loadingGif} alt="Loading..." style={{ width: "150px" }} />
+        </div>
+      ) : error ? (
+        <div
+          style={{
+            color: "white",
+            fontSize: "18px",
+            textAlign: "center",
+            marginTop: "40px",
+          }}
+        >
+          {error}
         </div>
       ) : (
         <div className="countries-list">

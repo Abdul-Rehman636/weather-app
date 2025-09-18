@@ -12,6 +12,7 @@ import { GiTornado } from "react-icons/gi";
 const Forecast = ({ lat, lon }) => {
   const [forecastData, setForecastData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const getWeatherIcon = (condition) => {
     switch (condition.toLowerCase()) {
@@ -42,6 +43,10 @@ const Forecast = ({ lat, lon }) => {
       const apiUrl = `${apiKeys.base}/forecast.json?key=${apiKeys.key}&q=${lat},${lon}&days=3`;
 
       const response = await fetch(apiUrl);
+      if (!response.ok)
+        throw new Error(
+          "Unable to fetch forecast data. Please try again later."
+        );
       const data = await response.json();
 
       const next3Days = data.forecast.forecastday.slice(0, 3);
@@ -58,9 +63,11 @@ const Forecast = ({ lat, lon }) => {
       }));
 
       setForecastData(formattedData);
+      setError(null);
       setLoading(false);
     } catch (error) {
       console.error("Error fetching forecast data:", error);
+      setError("Unable to fetch forecast data. Please try again later. 😢");
       setLoading(false);
     }
   };
@@ -79,6 +86,9 @@ const Forecast = ({ lat, lon }) => {
         }
       } catch (error) {
         console.error("Error getting location:", error);
+        setError(
+          "Unable to detect your location. Please enable location services. 😢"
+        );
         setLoading(false);
       }
     };
@@ -87,11 +97,25 @@ const Forecast = ({ lat, lon }) => {
   }, [lat, lon]);
 
   return (
-    <div className="forecast-container">
+    <div
+      className="forecast-container"
+      style={{ justifyContent: `${error ? "start" : "center"}` }}
+    >
       <h3 className="forecast-title">3 Days Forecast</h3>
       {loading ? (
         <div className="loading-spinner">
-          <img src={loadingGif} alt="Loading..." />
+          <img src={loadingGif} alt="Loading..." style={{ width: "150px" }} />
+        </div>
+      ) : error ? (
+        <div
+          style={{
+            color: "white",
+            fontSize: "18px",
+            textAlign: "center",
+            marginTop: "40px",
+          }}
+        >
+          {error}
         </div>
       ) : (
         <div className="forecast-cards">

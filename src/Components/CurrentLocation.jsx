@@ -17,6 +17,7 @@ const CurrentLocation = ({ lat, lon }) => {
   const [country, setCountry] = useState("");
   const [weatherCondition, setWeatherCondition] = useState("");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const handleUnitChange = (e) => {
     setUnit(e.target.value);
@@ -27,6 +28,10 @@ const CurrentLocation = ({ lat, lon }) => {
 
     try {
       const response = await fetch(apiUrl);
+      if (!response.ok)
+        throw new Error(
+          "Failed to fetch weather data. Please try again later."
+        );
       const data = await response.json();
 
       setCity(data.location.name);
@@ -40,9 +45,11 @@ const CurrentLocation = ({ lat, lon }) => {
         )
       );
       setWeatherCondition(data.current.condition.text);
+      setError(null);
       setLoading(false);
     } catch (error) {
       console.error("Error fetching weather data:", error);
+      setError("Unable to fetch weather data. Please try again later. 😢");
       setLoading(false);
     }
   };
@@ -85,6 +92,9 @@ const CurrentLocation = ({ lat, lon }) => {
         }
       } catch (error) {
         console.error("Error getting location:", error);
+        setError(
+          "Unable to detect your location. Please enable location services. 😢"
+        );
         setLoading(false);
       }
     };
@@ -93,10 +103,24 @@ const CurrentLocation = ({ lat, lon }) => {
   }, [lat, lon, unit]);
 
   return (
-    <div className="weather-card">
+    <div
+      className="weather-card"
+      style={{ justifyContent: `${error ? "start" : "center"}` }}
+    >
       {loading ? (
         <div className="loading-spinner">
-          <img src={loadingGif} alt="Loading..." />
+          <img src={loadingGif} alt="Loading..." style={{ width: "150px" }} />
+        </div>
+      ) : error ? (
+        <div
+          style={{
+            color: "white",
+            fontSize: "18px",
+            textAlign: "center",
+            marginTop: "40px",
+          }}
+        >
+          {error}
         </div>
       ) : (
         <div
