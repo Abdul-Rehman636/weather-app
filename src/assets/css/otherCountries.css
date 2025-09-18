@@ -1,0 +1,141 @@
+.other-countries {
+  background-color: #1e1e1e;
+  padding: 18px 28px 32px 26px;
+  border-radius: 24px;
+  color: white;
+  width: 91.5%;
+  height: 334px;
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.header h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.countries-list {
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.countries-list::-webkit-scrollbar {
+  display: none;
+}
+
+.country-card {
+  background-color: #2a2a2a;
+  padding: 20px 35px 20px 24px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease-in-out;
+  position: relative;
+}
+
+.country-info {
+  text-align: left;
+  width: 41%;
+}
+
+.country-name {
+  font-size: 14px;
+  font-weight: 400;
+  color: #b9b9b9;
+}
+
+.city-name {
+  font-size: 24px;
+  font-weight: 400;
+  color: #fff;
+  margin: 6px 0;
+}
+
+.weather-status {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.weather-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-type {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.current-temp {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.low-temp {
+  font-size: 16px;
+  color: #bbb;
+}
+
+@media (max-width: 1180px) {
+  .other-countries {
+    width: 95%;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 1012px) {
+  .other-countries {
+    width: 93.5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .other-countries {
+    width: 91.8%;
+    margin-top: 32px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .other-countries {
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .other-countries {
+    width: 89%;
+  }
+}
+
+@media screen and (max-width: 460px) {
+  .other-countries {
+    width: 86%;
+  }
+}

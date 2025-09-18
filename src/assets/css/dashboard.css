@@ -1,0 +1,30 @@
+.cards-main {
+  width: 90%;
+  margin: 0 auto;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.first-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.second-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1180px) {
+  .cards-main {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .cards-main {
+    width: 96%;
+  }
+}

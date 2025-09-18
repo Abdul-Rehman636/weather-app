@@ -1,0 +1,278 @@
+.highlights-card {
+  background-color: #1e1e1e;
+  color: white;
+  padding: 24px 20px 25px 20px;
+  border-radius: 24px;
+  height: 270px;
+  width: 93.5%;
+  text-align: left;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sunrise {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.humidity-percentage {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 4px 0 0 4px;
+}
+
+.sunrise-box {
+  display: flex;
+  align-items: center;
+}
+
+.highlights-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 22px;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 10px;
+}
+
+.highlights-row-1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.aqi-value {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.air-quality-content {
+  margin-top: auto;
+}
+
+.alert-time {
+  font-size: 14px;
+  font-weight: 400;
+  color: #fff;
+  margin-top: 7px;
+}
+
+.rain-h3 {
+  margin: 0 5px 0 0;
+}
+
+.aqi-number {
+  width: min-content;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.aqi-level {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.highlights-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.row-2-first {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.highlight-box {
+  background-color: #2a2a2a;
+  padding: 15px;
+  border-radius: 16px;
+  text-align: start;
+}
+
+.highlight-box span {
+  display: flex;
+  align-items: center;
+}
+
+.highlight-humidity-box {
+  background-color: #2a2a2a;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: start;
+}
+
+.highlight-humidity-box span {
+  display: flex;
+  align-items: center;
+}
+
+.humidity-content {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.humidity-content h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+}
+
+.humidity-content p {
+  color: #fff;
+}
+
+.highlight-aqi-box {
+  background-color: #2a2a2a;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.highlight-aqi-box span {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.highlight-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  margin-left: 6px;
+}
+
+.sunrise div {
+  text-align: start;
+}
+
+.sun-timing {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin: 8px 0 0 6px;
+}
+
+.highlight-box h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 6px;
+}
+
+.highlight-humidity-box div h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 6px;
+}
+
+h3 {
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.highlight-time,
+.highlight-description {
+  font-size: 12px;
+  color: #888;
+}
+
+.highlight-description {
+  text-align: start;
+}
+
+.alerts-container {
+  overflow-y: auto;
+  max-height: 72px;
+}
+
+.alerts-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.alerts-container::-webkit-scrollbar-track {
+  background: rgba(240, 240, 240, 0.5);
+  border-radius: 4px;
+}
+
+.alerts-container::-webkit-scrollbar-thumb {
+  background: rgba(180, 180, 180, 0.7);
+  border-radius: 4px;
+}
+
+.alerts-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.9);
+}
+
+.alerts-main {
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 14px;
+}
+
+@media (max-width: 1180px) {
+  .highlights-card {
+    width: 96%;
+  }
+}
+
+@media (max-width: 1012px) {
+  .highlights-card {
+    width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  .highlights-card {
+    width: 93.8%;
+    margin-top: 16px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .highlights-card {
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .highlights-row-1 {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .highlights-row-2 {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .highlights-card {
+    width: 92%;
+  }
+}
+
+@media screen and (max-width: 460px) {
+  .highlights-card {
+    width: 89%;
+  }
+}
